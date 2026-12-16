@@ -10,7 +10,7 @@ public sealed class PruebasAutorizacionRutas
 {
     private static readonly string[] RutasPublicas =
     [
-        "/", "/businesses", "/businesses/{Slug}", "/book/{Slug}", "/Error", "/not-found",
+        "/", "/businesses", "/businesses/{Slug}", "/book/{Slug}", "/Error", "/not-found", "/privacy", "/cookies",
         "/login", "/register", "/for-business/register",
         "/Account/Login", "/Account/Register", "/Account/AccessDenied",
         "/Account/ForgotPassword", "/Account/ForgotPasswordConfirmation",

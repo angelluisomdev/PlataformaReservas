@@ -622,6 +622,8 @@ Las rutas van en inglés (§3.3). Los textos de las páginas, en castellano.
 /                              landing (cómo funciona, categorías, preguntas frecuentes, contacto, llamadas a la acción)
 /businesses                    búsqueda: ciudad (obligatoria) + categoría (opcional), paginada
 /businesses/{slug}             ficha pública del establecimiento
+/privacy                       política de privacidad (borrador académico, enlazada desde el pie de la landing)
+/cookies                       política de cookies (borrador académico, enlazada desde el pie de la landing)
 ```
 
 > `/businesses` sin ciudad muestra el formulario, no un listado. Las categorías de la landing enlazan aquí con la categoría preseleccionada y la ciudad pendiente de indicar.

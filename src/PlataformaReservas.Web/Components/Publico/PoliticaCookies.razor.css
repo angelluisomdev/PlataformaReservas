@@ -1,0 +1,55 @@
+.politica {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem 0 2rem;
+}
+
+.aviso-tfm {
+    margin: 0 0 1.5rem;
+    padding: 0.875rem 1rem;
+    border-left: 4px solid var(--aviso);
+    border-radius: var(--radio-m);
+    background: var(--aviso-suave);
+    color: var(--aviso);
+}
+
+.politica h1 {
+    margin: 0 0 1.5rem;
+}
+
+.politica section {
+    margin-bottom: 1.5rem;
+}
+
+.politica h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+}
+
+.politica p,
+.politica td {
+    line-height: 1.6;
+}
+
+.tabla-desplazable {
+    overflow-x: auto;
+}
+
+.politica table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.politica th,
+.politica td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--borde);
+    text-align: left;
+    vertical-align: top;
+}
+
+.politica code {
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
