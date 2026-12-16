@@ -79,6 +79,22 @@ Las versiones de los paquetes se gestionan de forma centralizada en `Directory.P
 
 ---
 
+## Pruebas en despliegue
+
+Para poder probarlo desplegado en producción, los datos para ello son los siguientes:
+
+- URL ➡️ https://plataformareservas.runasp.net/
+- Usuarios de prueba:
+  - cliente01@demo.example
+  - cliente10@demo.example
+  - propietario.peluqueria-madrid@demo.example
+  - propietario.fisioterapia-barcelona@demo.example
+  - propietario.barberia@demo.example
+  - Propietaria.estetica@demo.example
+- Contraseña ➡️ JI2m6BtQ0>!7
+
+---
+
 ## Arquitectura
 
 Monolito modular con **Clean Architecture**:
