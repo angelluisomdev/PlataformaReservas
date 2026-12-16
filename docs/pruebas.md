@@ -2,16 +2,24 @@
 
 Estrategia, organización y evidencia de las pruebas del proyecto (SPEC §16 y §18). Este documento lo crea la Fase 17. El detalle de cada fase está en §6 de su `docs/fases/fase-NN.md`.
 
-## 1. Dos suites
+## 1. Cinco suites
 
 | Proyecto | Qué contiene | Base de datos |
 |---|---|---|
-| `tests/PlataformaReservas.PruebasUnitarias` | Objetos de valor, entidades, motor de disponibilidad (los 13 casos de SPEC §16.1), DTO, manejadores de correo con dobles y las pruebas de arquitectura | No |
-| `tests/PlataformaReservas.PruebasIntegracion` | Casos de uso completos, repositorios y consultas, Identity y cifrado, correo y eventos, aislamiento, autorización, concurrencia | PostgreSQL real (Testcontainers) |
+| `tests/PlataformaReservas.Dominio.PruebasUnitarias` | Objetos de valor, entidades y las pruebas de arquitectura | No |
+| `tests/PlataformaReservas.Aplicacion.PruebasUnitarias` | Motor de disponibilidad (los 13 casos de SPEC §16.1), `Resultado`, casos de uso con dobles, DTO y manejadores de correo con dobles | No |
+| `tests/PlataformaReservas.Aplicacion.PruebasIntegracion` | Casos de uso completos | PostgreSQL real (Testcontainers) |
+| `tests/PlataformaReservas.Infraestructura.PruebasIntegracion` | Repositorios y consultas, Identity y cifrado, correo y eventos, esquema, aislamiento, concurrencia | PostgreSQL real (Testcontainers) |
+| `tests/PlataformaReservas.Web.PruebasIntegracion` | Autorización de rutas, cabeceras, limitación de frecuencia y componentes | PostgreSQL real (Testcontainers) |
+
+Los tres proyectos de integración comparten la fixture `BaseDatosFixture`, los escenarios y los dobles a través de la biblioteca `tests/PlataformaReservas.PruebasIntegracion.Soporte`. Cada uno levanta su propio contenedor.
 
 ```bash
-dotnet test tests/PlataformaReservas.PruebasUnitarias      # rápidas, sin Docker
-dotnet test tests/PlataformaReservas.PruebasIntegracion    # requieren Docker
+dotnet test tests/PlataformaReservas.Dominio.PruebasUnitarias      # rápidas, sin Docker
+dotnet test tests/PlataformaReservas.Aplicacion.PruebasUnitarias   # rápidas, sin Docker
+dotnet test tests/PlataformaReservas.Aplicacion.PruebasIntegracion       # requieren Docker
+dotnet test tests/PlataformaReservas.Infraestructura.PruebasIntegracion   # requieren Docker
+dotnet test tests/PlataformaReservas.Web.PruebasIntegracion              # requieren Docker
 ```
 
 ### Base de datos de integración (A-10)

@@ -136,7 +136,7 @@ Los valores cifrados son AES-256-GCM (`ProtectorDatosPersonales`), en base64 de 
 
 Consecuencia (RN-167, R-10): una consulta LINQ sobre una columna protegida, como `Users.Where(u => u.Email == correo)`, **devuelve vacío sin error**. Se busca siempre con los métodos de `UserManager`.
 
-Lo comprueba `PruebasIntegracion/Identidad/PruebasCifradoIdentidad.cs` con SQL crudo y los protectores reales con claves aleatorias: nada en claro en `asp_net_users` ni en `reservas`, `empresas` en claro, `FindByEmailAsync` e inicio de sesión funcionando, y el LINQ directo vacío. La prueba final con todo el sistema es de la Fase 17.
+Lo comprueba `Infraestructura.PruebasIntegracion/Identidad/PruebasCifradoIdentidad.cs` con SQL crudo y los protectores reales con claves aleatorias: nada en claro en `asp_net_users` ni en `reservas`, `empresas` en claro, `FindByEmailAsync` e inicio de sesión funcionando, y el LINQ directo vacío. La prueba final con todo el sistema es de la Fase 17.
 
 Los datos de `empresas` **no se cifran**: son públicos y `ciudad` tiene que poder buscarse (RN-164).
 

@@ -25,8 +25,8 @@ Esta auditoría no sustituye a `/revisar`: `/revisar` comprueba el catálogo de 
 
 ## 1. Ejecución
 
-1. `dotnet test tests/PlataformaReservas.PruebasUnitarias`
-2. `dotnet test tests/PlataformaReservas.PruebasIntegracion`. Necesita Docker. Si no está disponible, dilo en el informe: la auditoría sigue, pero sin confirmar que la suite de integración está en verde.
+1. `dotnet test tests/PlataformaReservas.Dominio.PruebasUnitarias` y `dotnet test tests/PlataformaReservas.Aplicacion.PruebasUnitarias`
+2. `dotnet test tests/PlataformaReservas.Aplicacion.PruebasIntegracion`, `dotnet test tests/PlataformaReservas.Infraestructura.PruebasIntegracion` y `dotnet test tests/PlataformaReservas.Web.PruebasIntegracion`. Necesitan Docker. Si no está disponible, dilo en el informe: la auditoría sigue, pero sin confirmar que la suite de integración está en verde.
 
 Anota ejecutadas, superadas, fallidas y omitidas por suite. Si alguna falla, la auditoría sigue, pero el informe lo dice en la primera línea.
 

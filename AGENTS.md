@@ -112,8 +112,12 @@ src/
 └── PlataformaReservas.Web              Blazor
 
 tests/
-├── PlataformaReservas.PruebasUnitarias      -> Dominio, Aplicacion
-└── PlataformaReservas.PruebasIntegracion    -> Aplicacion, Infraestructura, Web (reflexion de rutas, Fase 17 duda 2; y clases de Web que no son paginas, Fase 19)
+├── PlataformaReservas.Dominio.PruebasUnitarias      -> Dominio
+├── PlataformaReservas.Aplicacion.PruebasUnitarias   -> Aplicacion
+├── PlataformaReservas.Aplicacion.PruebasIntegracion      -> Soporte (casos de uso contra PostgreSQL real)
+├── PlataformaReservas.Infraestructura.PruebasIntegracion  -> Soporte
+├── PlataformaReservas.Web.PruebasIntegracion             -> Soporte, Web (reflexion de rutas, Fase 17 duda 2; y clases de Web que no son paginas, Fase 19)
+└── PlataformaReservas.PruebasIntegracion.Soporte       -> Infraestructura (biblioteca, no de pruebas: fixture, escenarios y dobles compartidos)
 ```
 
 Dependencias permitidas, **en un solo sentido**:
@@ -404,8 +408,11 @@ docker compose up -d postgres
 # Compilar y probar
 dotnet build
 dotnet test
-dotnet test tests/PlataformaReservas.PruebasUnitarias      # rapidas
-dotnet test tests/PlataformaReservas.PruebasIntegracion    # requieren Docker
+dotnet test tests/PlataformaReservas.Dominio.PruebasUnitarias      # rapidas
+dotnet test tests/PlataformaReservas.Aplicacion.PruebasUnitarias   # rapidas
+dotnet test tests/PlataformaReservas.Aplicacion.PruebasIntegracion       # requieren Docker
+dotnet test tests/PlataformaReservas.Infraestructura.PruebasIntegracion   # requieren Docker
+dotnet test tests/PlataformaReservas.Web.PruebasIntegracion              # requieren Docker
 
 # Migraciones
 dotnet ef migrations add <Nombre> \
@@ -428,13 +435,13 @@ Antes de dar una tarea por terminada: `dotnet build` sin avisos nuevos y `dotnet
 **Un fichero de pruebas por clase probada.** Nunca un fichero que agrupe las pruebas de varias clases, por pequeñas que sean.
 
 - **Nombre:** `Pruebas<Clase>.cs`, con una única clase `Pruebas<Clase>`. Ejemplos: `PruebasFranjaHoraria`, `PruebasSlug`, `PruebasReserva`, `PruebasMotorDisponibilidad`, `PruebasCrearReserva`.
-- **Ubicación:** la misma carpeta relativa que la clase probada tiene dentro de su proyecto de `src/`.
+- **Ubicación:** las unitarias, en el proyecto de pruebas de la capa de la clase probada (`PlataformaReservas.<Capa>.PruebasUnitarias`); las de integración, en el de su capa (`PlataformaReservas.<Capa>.PruebasIntegracion`). Dentro, la misma carpeta relativa que la clase tiene en su proyecto de `src/`.
 
 | Clase probada | Fichero de pruebas |
 |---|---|
-| `src/PlataformaReservas.Dominio/ValueObjects/FranjaHoraria.cs` | `tests/PlataformaReservas.PruebasUnitarias/ValueObjects/PruebasFranjaHoraria.cs` |
-| `src/PlataformaReservas.Dominio/Entidades/Reserva.cs` | `tests/PlataformaReservas.PruebasUnitarias/Entidades/PruebasReserva.cs` |
-| `src/PlataformaReservas.Infraestructura/Identidad/<Clase>.cs` | `tests/PlataformaReservas.PruebasIntegracion/Identidad/Pruebas<Clase>.cs` |
+| `src/PlataformaReservas.Dominio/ValueObjects/FranjaHoraria.cs` | `tests/PlataformaReservas.Dominio.PruebasUnitarias/ValueObjects/PruebasFranjaHoraria.cs` |
+| `src/PlataformaReservas.Dominio/Entidades/Reserva.cs` | `tests/PlataformaReservas.Dominio.PruebasUnitarias/Entidades/PruebasReserva.cs` |
+| `src/PlataformaReservas.Infraestructura/Identidad/<Clase>.cs` | `tests/PlataformaReservas.Infraestructura.PruebasIntegracion/Identidad/Pruebas<Clase>.cs` |
 
 - **Unitarias e integración por separado.** Si una clase tiene pruebas en las dos suites, tiene un fichero en cada una, con el mismo nombre y la misma carpeta relativa.
 - **Casos de uso:** el caso de uso es la clase probada. Sus pruebas de integración van en `Pruebas<CasoDeUso>.cs`, no repartidas por entidad.
@@ -442,16 +449,16 @@ Antes de dar una tarea por terminada: `dotnet build` sin avisos nuevos y `dotnet
 
 | Fichero | Suite | Qué prueba |
 |---|---|---|
-| `Arquitectura/PruebasArquitectura.cs` | Unitarias | Las cinco pruebas de forma del código |
-| `Persistencia/PruebasEsquema.cs` | Integración | Restricciones e índices del esquema |
-| `Persistencia/PruebasDatosIniciales.cs` | Integración | Siembra de datos iniciales |
-| `Multiempresa/PruebasAislamientoEmpresas.cs` | Integración | Aislamiento entre empresas (SPEC §10.4) |
-| `Reservas/PruebasConcurrenciaReservas.cs` | Integración | La prueba de concurrencia (`docs/arquitectura.md` §12.3) |
-| `Persistencia/PruebasCifradoEnReposo.cs` | Integración | Cifrado en reposo con SQL crudo sobre todo el sistema (RN-162 a RN-167). *Fase 17, duda 1* |
-| `Autorizacion/PruebasAutorizacionRutas.cs` | Integración | Toda ruta privada exige su política y ninguna queda sin proteger (SPEC §16.2). *Fase 17, duda 2* |
+| `Arquitectura/PruebasArquitectura.cs` | Unitarias de `Dominio` | Las cinco pruebas de forma del código |
+| `Persistencia/PruebasEsquema.cs` | Integración de `Infraestructura` | Restricciones e índices del esquema |
+| `Persistencia/PruebasDatosIniciales.cs` | Integración de `Infraestructura` | Siembra de datos iniciales |
+| `Multiempresa/PruebasAislamientoEmpresas.cs` | Integración de `Infraestructura` | Aislamiento entre empresas (SPEC §10.4) |
+| `Reservas/PruebasConcurrenciaReservas.cs` | Integración de `Infraestructura` | La prueba de concurrencia (`docs/arquitectura.md` §12.3) |
+| `Persistencia/PruebasCifradoEnReposo.cs` | Integración de `Infraestructura` | Cifrado en reposo con SQL crudo sobre todo el sistema (RN-162 a RN-167). *Fase 17, duda 1* |
+| `Autorizacion/PruebasAutorizacionRutas.cs` | Integración de `Web` | Toda ruta privada exige su política y ninguna queda sin proteger (SPEC §16.2). *Fase 17, duda 2* |
 
   Añadir una prueba transversal nueva es una **duda** de la especificación de fase, no una decisión de quien implementa.
-- **Dobles y utilidades** (`BaseDatosFixture`, `ProtectorFalso`, `RemitenteCaptura`…) no llevan el prefijo `Pruebas`. Los compartidos van en `Infraestructura/` de su proyecto de pruebas. Un doble que solo usa un fichero puede vivir junto a él.
+- **Dobles y utilidades** (`BaseDatosFixture`, `ProtectorFalso`, `RemitenteCaptura`…) no llevan el prefijo `Pruebas`. Los compartidos van en `Infraestructura/` de su proyecto de pruebas; los de integración que usan varias capas, en `PlataformaReservas.PruebasIntegracion.Soporte`. La definición de la colección `BaseDatos` (`ColeccionBaseDatos`) se repite en cada proyecto de integración: xunit la exige en el mismo ensamblado que las pruebas. Un doble que solo usa un fichero puede vivir junto a él.
 - Si el fichero de una clase crece demasiado, se agrupa por operación con clases anidadas (`public sealed class Cancelar`), **dentro del mismo fichero**. No se parte en varios ficheros.
 
 Los ficheros anteriores a esta regla que agrupan varias clases (`PruebasObjetosValor`, `PruebasEntidades`, `PruebasIdentidad`, `PruebasProtectores`, `PruebasCifradoIdentidad`) se dividen en una tarea propia, sin cambiar la lógica de ninguna prueba.

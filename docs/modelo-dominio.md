@@ -646,9 +646,9 @@ Sería más rápido de escribir y es lo que la IA genera por defecto si no se le
 
 ### Capa 1 — Pruebas de arquitectura (Fase 4)
 
-Cinco pruebas en `PruebasUnitarias`, sin paquetes adicionales, que hacen fallar la suite de pruebas. La quinta, `Ningun_metodo_publico_de_una_entidad_recibe_primitivos_validables`, se añadió el 2026-10-04 para vigilar que las fábricas reciben objetos de valor (§5.7):
+Cinco pruebas en `Dominio.PruebasUnitarias`, sin paquetes adicionales, que hacen fallar la suite de pruebas. La quinta, `Ningun_metodo_publico_de_una_entidad_recibe_primitivos_validables`, se añadió el 2026-10-04 para vigilar que las fábricas reciben objetos de valor (§5.7):
 
-Clase `PruebasArquitectura`, en `tests/PlataformaReservas.PruebasUnitarias/Arquitectura/PruebasArquitectura.cs`.
+Clase `PruebasArquitectura`, en `tests/PlataformaReservas.Dominio.PruebasUnitarias/Arquitectura/PruebasArquitectura.cs`.
 
 ```csharp
 // El ancla es EntidadBase, no una entidad concreta: existe desde la Fase 4,

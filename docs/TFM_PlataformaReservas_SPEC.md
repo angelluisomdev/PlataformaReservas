@@ -295,8 +295,12 @@ src/
 └── PlataformaReservas.Web
 
 tests/
-├── PlataformaReservas.PruebasUnitarias
-└── PlataformaReservas.PruebasIntegracion
+├── PlataformaReservas.Dominio.PruebasUnitarias
+├── PlataformaReservas.Aplicacion.PruebasUnitarias
+├── PlataformaReservas.Aplicacion.PruebasIntegracion
+├── PlataformaReservas.Infraestructura.PruebasIntegracion
+├── PlataformaReservas.Web.PruebasIntegracion
+└── PlataformaReservas.PruebasIntegracion.Soporte
 ```
 
 Dependencias (sin ciclos):
@@ -304,8 +308,12 @@ Dependencias (sin ciclos):
 ```text
 Dominio ← Aplicacion ← Infraestructura ← Web
 
-PruebasUnitarias   → Dominio, Aplicacion
-PruebasIntegracion → Aplicacion, Infraestructura
+Dominio.PruebasUnitarias    → Dominio
+Aplicacion.PruebasUnitarias → Aplicacion
+Aplicacion.PruebasIntegracion     → Soporte
+Infraestructura.PruebasIntegracion → Soporte
+Web.PruebasIntegracion            → Soporte, Web
+PruebasIntegracion.Soporte        → Infraestructura
 ```
 
 ## 8.1. Dominio

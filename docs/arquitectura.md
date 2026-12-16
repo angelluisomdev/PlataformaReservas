@@ -62,8 +62,12 @@ src/
 └── PlataformaReservas.Web
 
 tests/
-├── PlataformaReservas.PruebasUnitarias
-└── PlataformaReservas.PruebasIntegracion
+├── PlataformaReservas.Dominio.PruebasUnitarias
+├── PlataformaReservas.Aplicacion.PruebasUnitarias
+├── PlataformaReservas.Aplicacion.PruebasIntegracion
+├── PlataformaReservas.Infraestructura.PruebasIntegracion
+├── PlataformaReservas.Web.PruebasIntegracion
+└── PlataformaReservas.PruebasIntegracion.Soporte
 
 docs/
 ├── TFM_PlataformaReservas_SPEC.md
@@ -84,14 +88,16 @@ graph RL
     W[Web] --> I[Infraestructura]
     I --> A[Aplicacion]
     A --> D[Dominio]
-    PU[PruebasUnitarias] --> A
-    PU --> D
-    PI[PruebasIntegracion] --> I
-    PI --> A
-    PI --> W
+    PUD[Dominio.PruebasUnitarias] --> D
+    PUA[Aplicacion.PruebasUnitarias] --> A
+    PIS[PruebasIntegracion.Soporte] --> I
+    PIA[Aplicacion.PruebasIntegracion] --> PIS
+    PII[Infraestructura.PruebasIntegracion] --> PIS
+    PIW[Web.PruebasIntegracion] --> PIS
+    PIW --> W
 ```
 
-`PruebasIntegracion` referencia a `Web` para leer por reflexión los atributos de ruta y de autorización de los componentes (`Autorizacion/PruebasAutorizacionRutas.cs`). *Fase 17, duda 2.* **Desde la Fase 19** prueba además, directamente, las clases de `Web` que no son páginas: `LimitacionFrecuencia`, `CabecerasSeguridad` (con un `ApplicationBuilder` mínimo, solo su *middleware*) e `IdentityRedirectManager`; y renderiza `FichaEstablecimiento` con `HtmlRenderer` para RN-171. No arranca la aplicación entera. *Autorizado por el desarrollador el 2026-10-25 (`fase-19.md` §6 y `/revisar 19`).*
+`Web.PruebasIntegracion` referencia a `Web` para leer por reflexión los atributos de ruta y de autorización de los componentes (`Autorizacion/PruebasAutorizacionRutas.cs`). *Fase 17, duda 2.* **Desde la Fase 19** prueba además, directamente, las clases de `Web` que no son páginas: `LimitacionFrecuencia`, `CabecerasSeguridad` (con un `ApplicationBuilder` mínimo, solo su *middleware*) e `IdentityRedirectManager`; y renderiza `FichaEstablecimiento` con `HtmlRenderer` para RN-171. No arranca la aplicación entera. *Autorizado por el desarrollador el 2026-10-25 (`fase-19.md` §6 y `/revisar 19`).*
 
 `Web` referencia a `Infraestructura` **solo para registrar servicios** en el arranque. Ningún componente Blazor usa un tipo de `Infraestructura`: todos hablan con interfaces de `Aplicacion`.
 
@@ -109,14 +115,15 @@ Esa dependencia de arranque es la concesión habitual de Clean Architecture y co
 | `Aplicacion` | `FluentValidation`, `Microsoft.Extensions.DependencyInjection.Abstractions`, `Microsoft.Extensions.Logging.Abstractions` |
 | `Infraestructura` | `Microsoft.EntityFrameworkCore`, `Npgsql.EntityFrameworkCore.PostgreSQL`, `EFCore.NamingConventions`, `Microsoft.AspNetCore.Identity.EntityFrameworkCore`, **`MailKit`**. Además, `<FrameworkReference Include="Microsoft.AspNetCore.App" />` (ver la nota) |
 | `Web` | `Serilog.AspNetCore`, `Serilog.Sinks.Console`, `Microsoft.AspNetCore.Components.QuickGrid`, **`Microsoft.EntityFrameworkCore.Design`** |
-| `PruebasUnitarias` | `xunit` **2.x**, `xunit.runner.visualstudio`, `FluentAssertions` **7.x**, `Microsoft.NET.Test.Sdk` |
-| `PruebasIntegracion` | lo anterior más `Testcontainers.PostgreSql`, `Respawn` |
+| `Dominio.PruebasUnitarias` y `Aplicacion.PruebasUnitarias` | `xunit` **2.x**, `xunit.runner.visualstudio`, `FluentAssertions` **7.x**, `Microsoft.NET.Test.Sdk` |
+| `Aplicacion.PruebasIntegracion`, `Infraestructura.PruebasIntegracion` y `Web.PruebasIntegracion` | Los mismos que las unitarias. `Testcontainers.PostgreSql` les llega a través de `Soporte` |
+| `PruebasIntegracion.Soporte` (biblioteca, no de pruebas) | `xunit`, `FluentAssertions`, `Testcontainers.PostgreSql`. `Respawn` sigue permitido, pero hoy no lo usa ningún proyecto |
 
 > **`Microsoft.EntityFrameworkCore.Design` va en `Web`, no en `Infraestructura`.** Las herramientas `dotnet ef` lo exigen en el **proyecto de arranque**, que es `Web` (todos los comandos de `AGENTS.md` §11 usan `-s src/PlataformaReservas.Web`). Además, ese paquete se instala como dependencia solo de desarrollo y **no se propaga** de un proyecto a otro, así que ponerlo en `Infraestructura` no sirve: el primer `dotnet ef migrations add` fallaría con *"Your startup project doesn't reference Microsoft.EntityFrameworkCore.Design"*. Las migraciones siguen viviendo en `Infraestructura/Persistencia/Migraciones/`: el código generado solo usa EF Core, no el paquete de diseño.
 >
 > *Corrección aplicada al revisar la especificación de la Fase 4: la versión anterior de este documento lo situaba en `Infraestructura`.*
 
-> **`Infraestructura` expone sus tipos internos solo a `PlataformaReservas.PruebasIntegracion`** (`InternalsVisibleTo` en su `.csproj`). Lo usa la prueba de `RevalidadorIdentidad.SelloVigenteAsync`, que no tiene otra vía de acceso. *2026-10-04.* **`Web` hace lo mismo desde la Fase 19**, para probar `IdentityRedirectManager` (`internal`, de la plantilla de Identity). *Autorizado por el desarrollador el 2026-10-25.*
+> **`Infraestructura` expone sus tipos internos solo a `PlataformaReservas.Infraestructura.PruebasIntegracion`** (`InternalsVisibleTo` en su `.csproj`). Lo usa la prueba de `RevalidadorIdentidad.SelloVigenteAsync`, que no tiene otra vía de acceso. *2026-10-04.* **`Web` hace lo mismo desde la Fase 19**, con `PlataformaReservas.Web.PruebasIntegracion`, para probar `IdentityRedirectManager` (`internal`, de la plantilla de Identity). *Autorizado por el desarrollador el 2026-10-25.*
 
 > **`Infraestructura` referencia el marco compartido `Microsoft.AspNetCore.App`.** No es un paquete NuGet: es el mismo marco que ya usa `Web`. Lo exigen `AddSignInManager`, `SignInManager<Usuario>`, las cookies de Identity y `RevalidatingServerAuthenticationStateProvider`, de los que dependen `AgregarInfraestructura` y `RevalidadorIdentidad` (§8). *Aprobado por el desarrollador en la Fase 6.*
 
@@ -1134,8 +1141,11 @@ docker compose down -v            # parar y BORRAR los datos (vuelve a migrar al
 
 | Suite | Qué prueba | Base de datos |
 |---|---|---|
-| `PruebasUnitarias` | Invariantes del dominio, **las 13 del motor**, transiciones de estado, rangos de políticas, validadores, **las 5 de arquitectura** | No |
-| `PruebasIntegracion` | Casos de uso completos, aislamiento entre empresas, autorización, **la de concurrencia** | PostgreSQL real |
+| `Dominio.PruebasUnitarias` | Invariantes del dominio, transiciones de estado, rangos de políticas, **las 5 de arquitectura** | No |
+| `Aplicacion.PruebasUnitarias` | **Las 13 del motor**, validadores, DTO y manejadores de correo con dobles | No |
+| `Aplicacion.PruebasIntegracion` | Casos de uso completos | PostgreSQL real |
+| `Infraestructura.PruebasIntegracion` | Repositorios, consultas, Identity, cifrado, correo, eventos, esquema, aislamiento entre empresas, **la de concurrencia** | PostgreSQL real |
+| `Web.PruebasIntegracion` | Autorización de rutas, cabeceras de seguridad, limitación de frecuencia, componentes | PostgreSQL real |
 
 Los ficheros se organizan con **uno por clase probada**, en la misma carpeta relativa que la clase en `src/` (`AGENTS.md` §11 bis).
 

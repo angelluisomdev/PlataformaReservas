@@ -559,8 +559,15 @@ details p {
     margin: 0 auto 0.5rem;
 }
 
-.pie p:last-child {
-    margin-bottom: 0;
+.pie .marca-pie {
     color: #ffffff;
     font-weight: 700;
+}
+
+.pie .derechos {
+    margin-top: 1rem;
+    margin-bottom: 0;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--pie-texto);
 }

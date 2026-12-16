@@ -72,7 +72,7 @@ Pagos, recordatorios, SMS, valoraciones, geolocalización, varias zonas horarias
 | Identidad | **ASP.NET Core Identity**, con cifrado de datos personales |
 | Correo | **MailKit** |
 | Registro | **Serilog** |
-| Pruebas | **xUnit**, FluentAssertions, **Testcontainers** y Respawn |
+| Pruebas | **xUnit**, FluentAssertions y **Testcontainers** |
 | Entorno local | **Docker Compose** |
 
 Las versiones de los paquetes se gestionan de forma centralizada en `Directory.Packages.props`, y la compilación trata los avisos como errores.
@@ -84,14 +84,70 @@ Las versiones de los paquetes se gestionan de forma centralizada en `Directory.P
 Monolito modular con **Clean Architecture**:
 
 ```text
-src/
-├── PlataformaReservas.Dominio          entidades, value objects, eventos y reglas de negocio
-├── PlataformaReservas.Aplicacion       casos de uso, motor de disponibilidad e interfaces
-├── PlataformaReservas.Infraestructura  EF Core, repositorios, Identity, correo y cifrado
-└── PlataformaReservas.Web              componentes Blazor, autorización y arranque
-tests/
-├── PlataformaReservas.PruebasUnitarias      dominio, motor y pruebas de arquitectura
-└── PlataformaReservas.PruebasIntegracion    PostgreSQL real en contenedor
+PlataformaReservas/
+├── PlataformaReservas.slnx
+├── src/
+│   ├── PlataformaReservas.Dominio/          entidades, value objects, eventos y reglas de negocio
+│   │   ├── Compartido/                      EntidadBase, DominioException y Validacion
+│   │   ├── Entidades/                       los siete agregados y sus entidades hijas
+│   │   ├── Enumeraciones/                   estados de reserva, roles y origen de cancelación
+│   │   ├── Eventos/                         eventos de dominio
+│   │   ├── Repositorios/                    contratos IRepositorio*
+│   │   └── ValueObjects/                    los 22 objetos de valor
+│   ├── PlataformaReservas.Aplicacion/       casos de uso, motor de disponibilidad e interfaces
+│   │   ├── Abstracciones/                   puertos: contextos, reloj, unidad de trabajo, consultas, correo y eventos
+│   │   ├── CasosUso/
+│   │   │   ├── Cuenta/
+│   │   │   ├── Empresas/
+│   │   │   ├── Horarios/
+│   │   │   ├── Profesionales/
+│   │   │   ├── Reservas/
+│   │   │   └── Servicios/
+│   │   ├── Compartido/                      Resultado y códigos de error
+│   │   ├── Disponibilidad/                  motor de disponibilidad
+│   │   ├── Dtos/
+│   │   │   ├── Categorias/
+│   │   │   ├── Cuenta/
+│   │   │   ├── Empresas/
+│   │   │   ├── Notificaciones/
+│   │   │   ├── Profesionales/
+│   │   │   ├── Reservas/
+│   │   │   └── Servicios/
+│   │   └── Notificaciones/                  manejadores de eventos que envían correo
+│   ├── PlataformaReservas.Infraestructura/  EF Core, repositorios, Identity, correo y cifrado
+│   │   ├── Consultas/                       implementaciones de IConsultas*
+│   │   ├── Correo/                          envío SMTP y renderizado de plantillas
+│   │   │   └── Plantillas/                  plantillas Razor de los correos
+│   │   ├── Errores/                         traducción de errores de PostgreSQL (23P01)
+│   │   ├── Eventos/                         cola de eventos y ProcesadorEventos
+│   │   ├── Identidad/                       Identity, contextos de empresa y usuario, protectores de cifrado
+│   │   ├── Persistencia/                    ContextoDatos y unidad de trabajo
+│   │   │   ├── Configuraciones/             mapeos de EF Core
+│   │   │   ├── Conversores/                 conversores de cifrado y de objetos de valor
+│   │   │   ├── DatosIniciales/              siembra y datos de demostración
+│   │   │   └── Migraciones/
+│   │   └── Repositorios/                    implementaciones de IRepositorio*
+│   └── PlataformaReservas.Web/              componentes Blazor, autorización y arranque
+│       ├── Components/
+│       │   ├── App/                         área de empresa (/app)
+│       │   ├── Compartido/                  componentes reutilizables
+│       │   ├── Layout/                      plantillas de página y menú
+│       │   ├── MiCuenta/                    área de cliente (/my-account)
+│       │   ├── Pages/                       error y página no encontrada
+│       │   ├── Publico/                     portada, buscador y ficha del establecimiento
+│       │   └── Reserva/                     flujo de reserva
+│       ├── Cuenta/                          páginas de Identity
+│       │   ├── Pages/
+│       │   └── Shared/
+│       ├── Properties/
+│       └── wwwroot/
+└── tests/
+    ├── PlataformaReservas.Dominio.PruebasUnitarias/            dominio y pruebas de arquitectura
+    ├── PlataformaReservas.Aplicacion.PruebasUnitarias/         motor, casos de uso, DTO y correo con dobles
+    ├── PlataformaReservas.Aplicacion.PruebasIntegracion/       casos de uso contra PostgreSQL real
+    ├── PlataformaReservas.Infraestructura.PruebasIntegracion/  repositorios, Identity, cifrado, eventos y concurrencia
+    ├── PlataformaReservas.Web.PruebasIntegracion/              autorización de rutas, cabeceras y componentes
+    └── PlataformaReservas.PruebasIntegracion.Soporte/          fixture de PostgreSQL en contenedor, escenarios y dobles
 ```
 
 Las dependencias apuntan siempre hacia el dominio: `Web → Infraestructura → Aplicacion → Dominio`. El dominio no conoce EF Core, Npgsql ni ASP.NET.
@@ -157,9 +213,9 @@ Las entidades registran **eventos de dominio** (reserva creada, cancelada, empre
 ## Seguridad
 
 - **Identity** para contraseñas, sesiones y recuperación de cuenta. Autorización por roles (`Cliente`, `Propietario`) y por pertenencia a la empresa.
-- **Cifrado en reposo de los datos personales**: nombre, correo y teléfono de los usuarios, y las copias de nombre y teléfono de cada reserva, se guardan cifrados (AES-256-GCM). La búsqueda por correo usa un valor HMAC-SHA256. Una copia robada de la base de datos no expone datos personales en claro. Ver [Claves de cifrado](#claves-de-cifrado).
+- **Cifrado en reposo de los datos personales**: nombre, correo y teléfono de los usuarios, y las copias de nombre y teléfono de cada reserva, se guardan cifrados (AES-256-GCM). La búsqueda por correo usa un valor HMAC-SHA256. Una copia robada de la base de datos no expone datos personales en claro. Ver [Claves de cifrado](#3-claves-de-cifrado).
 - **Medidas de endurecimiento**: bloqueo tras intentos fallidos, registro de intentos fallidos, limitación de frecuencia en las rutas sensibles, cabeceras de seguridad con CSP, escapado en las plantillas de correo y análisis de dependencias vulnerables en la compilación.
-- **Sin secretos en Git**: contraseña de la base de datos en `.env`, cadena de conexión y claves de cifrado en User Secrets.
+- **Sin secretos en Git**: contraseña de la base de datos, cadena de conexión y claves de cifrado en User Secrets (desarrollo) o en ficheros `.env` que no se versionan.
 
 ---
 

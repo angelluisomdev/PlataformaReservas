@@ -107,7 +107,7 @@ Web  FlujoReserva  →  recarga los huecos del día y muestra "Esa hora ya no es
 | `Una_violacion_de_exclusion_es_un_hueco_ocupado` · `Un_interbloqueo_al_insertar_reservas_es_un_hueco_ocupado` · `Un_interbloqueo_envuelto_como_fallo_transitorio_al_insertar_reservas_es_un_hueco_ocupado` · `Un_interbloqueo_sin_insertar_reservas_no_se_traduce` | `Errores/PruebasTraductorErroresPostgres.cs` | Qué errores son un hueco ocupado y cuáles no |
 | `Un_hueco_ocupado_por_una_reserva_confirmada_da_hueco_ya_no_disponible_y_no_deja_nada` · `Una_reserva_contigua_a_otra_se_acepta` · `Una_validacion_o_un_hueco_ocupado_no_publican_nada` · `Crea_la_reserva_confirmada_con_las_copias_y_el_fin_calculado_en_servidor` | `CasosUso/Reservas/PruebasCrearReserva.cs` | La recomprobación en la transacción, los límites exactos, que no queden efectos y el fin calculado en servidor |
 
-Todas en `tests/PlataformaReservas.PruebasIntegracion`, contra el contenedor de PostgreSQL de `BaseDatosFixture`.
+Todas en `tests/PlataformaReservas.Infraestructura.PruebasIntegracion`, contra el contenedor de PostgreSQL de `BaseDatosFixture`.
 
 ### R-3: el éxito falso
 

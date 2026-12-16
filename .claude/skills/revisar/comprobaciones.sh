@@ -139,7 +139,7 @@ while IFS= read -r f; do
 done < <(ficheros_que_coinciden '^tests/[^/]+/(.*/)?Pruebas[A-Z][^/]*\.cs$')
 
 # 4. Ficheros sensibles: su cambio no es un error, pero hay que justificarlo.
-tocado IMPORTANTE C15 '^tests/PlataformaReservas\.PruebasUnitarias/Arquitectura/' \
+tocado IMPORTANTE C15 '^tests/PlataformaReservas\.Dominio\.PruebasUnitarias/Arquitectura/' \
   "Cambian las pruebas de arquitectura. Solo es normal en la Fase 4 (CLAUDE.md)"
 tocado IMPORTANTE C16 '(^|/)\.editorconfig$' \
   "Cambia .editorconfig: cada supresion debe figurar en arquitectura §3.3 (A-18)"

@@ -84,7 +84,7 @@ Después, resume en cuatro puntos:
 
 ## Pruebas de arquitectura
 
-En `PruebasUnitarias` hay cinco pruebas que comprueban la forma del código:
+En `Dominio.PruebasUnitarias` hay cinco pruebas que comprueban la forma del código:
 
 - ninguna entidad expone `set` o `init` público;
 - ninguna entidad expone colecciones mutables;

@@ -39,8 +39,8 @@ Si una es un falso positivo evidente —por ejemplo, C14 sobre una palabra dentr
 ## 2. Compilación y pruebas
 
 1. `dotnet build`. Cualquier aviso o error es **BLOQUEANTE** (`TreatWarningsAsErrors`).
-2. `dotnet test tests/PlataformaReservas.PruebasUnitarias`. Cualquier prueba fallida u omitida es **BLOQUEANTE**.
-3. `dotnet test tests/PlataformaReservas.PruebasIntegracion` **solo si** los cambios tocan `Infraestructura` o `PruebasIntegracion`, o la fase cierra un punto de control. Necesita Docker. Si no está disponible, dilo en el informe: **una prueba no ejecutada no es una prueba superada**.
+2. `dotnet test tests/PlataformaReservas.Dominio.PruebasUnitarias` y `dotnet test tests/PlataformaReservas.Aplicacion.PruebasUnitarias`. Cualquier prueba fallida u omitida es **BLOQUEANTE**.
+3. `dotnet test` de los proyectos de integración (`tests/PlataformaReservas.Aplicacion.PruebasIntegracion`, `tests/PlataformaReservas.Infraestructura.PruebasIntegracion` y `tests/PlataformaReservas.Web.PruebasIntegracion`) **solo si** los cambios tocan `Infraestructura`, `Web` o algún proyecto `*.PruebasIntegracion*`, o la fase cierra un punto de control. Si solo cambia una capa, basta con su proyecto; si cambia `Soporte`, los tres. Necesita Docker. Si no está disponible, dilo en el informe: **una prueba no ejecutada no es una prueba superada**.
 
 Anota cuántas pruebas se ejecutaron, cuántas pasaron y cuántas fallaron en cada suite.
 

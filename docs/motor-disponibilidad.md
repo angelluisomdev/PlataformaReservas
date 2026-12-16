@@ -143,7 +143,7 @@ En los dos días, un horario de 09:00 a 14:00 sigue dando huecos a las 09:00 loc
 
 ## 4. Pruebas
 
-`tests/PlataformaReservas.PruebasUnitarias/Disponibilidad/PruebasMotorDisponibilidad.cs`, con dobles en memoria de `IConsultasDisponibilidad` y del reloj. Ningún caso toca la base de datos.
+`tests/PlataformaReservas.Aplicacion.PruebasUnitarias/Disponibilidad/PruebasMotorDisponibilidad.cs`, con dobles en memoria de `IConsultasDisponibilidad` y del reloj. Ningún caso toca la base de datos.
 
 ### Los 13 casos de SPEC §16.1, más el 14
 

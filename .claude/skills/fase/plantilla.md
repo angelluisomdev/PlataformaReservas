@@ -44,8 +44,12 @@ Si algún prerrequisito está ausente, la fase no puede empezar: va a §11.
 | `src/PlataformaReservas.Aplicacion` | sí · no | |
 | `src/PlataformaReservas.Infraestructura` | sí · no | |
 | `src/PlataformaReservas.Web` | sí · no | |
-| `tests/PlataformaReservas.PruebasUnitarias` | sí · no | |
-| `tests/PlataformaReservas.PruebasIntegracion` | sí · no | |
+| `tests/PlataformaReservas.Dominio.PruebasUnitarias` | sí · no | |
+| `tests/PlataformaReservas.Aplicacion.PruebasUnitarias` | sí · no | |
+| `tests/PlataformaReservas.Aplicacion.PruebasIntegracion` | sí · no | |
+| `tests/PlataformaReservas.Infraestructura.PruebasIntegracion` | sí · no | |
+| `tests/PlataformaReservas.Web.PruebasIntegracion` | sí · no | |
+| `tests/PlataformaReservas.PruebasIntegracion.Soporte` | sí · no | |
 | `docs/` | sí · no | |
 
 **Todo lo que no figure como "sí" no se toca en esta fase.**

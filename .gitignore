@@ -3,3 +3,4 @@ obj/
 appsettings.*.local.json
 .
 .env
+.env.web

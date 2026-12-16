@@ -1,0 +1,30 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "${workspaceFolder}/src/PlataformaReservas.Web/PlataformaReservas.Web.csproj"
+            ],
+            "group": "build",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "publish",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "publish",
+                "${workspaceFolder}/src/PlataformaReservas.Web/PlataformaReservas.Web.csproj",
+                "-c",
+                "Debug",
+                "-o",
+                "${workspaceFolder}/src/PlataformaReservas.Web/bin/publish"
+            ],
+            "problemMatcher": "$msCompile"
+        }
+    ]
+}

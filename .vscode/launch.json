@@ -10,6 +10,25 @@
             "name": "Iniciar Chrome para localhost",
             "url": "http://localhost:8080",
             "webRoot": "${workspaceFolder}"
+        },
+        {
+            // Variables en .env.web (no se versiona); plantilla en env.web.example.
+            "type": "coreclr",
+            "request": "launch",
+            "name": "Web (producción)",
+            "preLaunchTask": "publish",
+            "program": "${workspaceFolder}/src/PlataformaReservas.Web/bin/publish/PlataformaReservas.Web.dll",
+            "cwd": "${workspaceFolder}/src/PlataformaReservas.Web/bin/publish",
+            "envFile": "${workspaceFolder}/.env.web",
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Production",
+                "ASPNETCORE_URLS": "http://localhost:5124"
+            },
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+            },
+            "stopAtEntry": false
         }
     ]
 }
