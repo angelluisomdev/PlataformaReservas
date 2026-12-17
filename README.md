@@ -93,6 +93,19 @@ Para poder probarlo desplegado en producción, los datos para ello son los sigui
   - Propietaria.estetica@demo.example
 - Contraseña ➡️ JI2m6BtQ0>!7
 
+Las ciudades con las que se puede probar son las siguientes:
+
+- Bilbao
+- Madrid
+- Málaga
+- Granada
+- Zaragoza
+- Valencia
+- Sevilla
+- Salamanca
+- Barcelona
+- Valladolid
+
 ---
 
 ## Arquitectura
