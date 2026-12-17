@@ -1,36 +1,22 @@
 ﻿@page "/Error"
-@using System.Diagnostics
+@layout MainLayout
 
-<PageTitle>Error</PageTitle>
+<PageTitle>Algo no ha ido bien</PageTitle>
 
-<h1 class="text-danger">Error.</h1>
-<h2 class="text-danger">An error occurred while processing your request.</h2>
-
-@if (ShowRequestId)
-{
+<div class="vacio">
+    <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" class="fondo" />
+        <rect class="trazo" x="28" y="34" width="56" height="50" rx="8" stroke-width="6" />
+        <path class="trazo" d="M28 50h56M42 26v12M70 26v12" stroke-width="6" stroke-linecap="round" />
+        <circle class="aviso-fondo" cx="84" cy="82" r="18" />
+        <path class="detalle" d="M84 73v10" stroke-width="5" stroke-linecap="round" />
+        <circle class="punto" cx="84" cy="91" r="3" />
+    </svg>
+    <h3>Algo no ha ido bien</h3>
     <p>
-        <strong>Request ID:</strong> <code>@RequestId</code>
+        Se ha producido un error inesperado y no hemos podido completar tu petición.
+        Tus datos están a salvo: si estabas haciendo una reserva, comprueba en «Mis reservas» si se guardó antes de repetirla.
+        Inténtalo de nuevo en unos minutos.
     </p>
-}
-
-<h3>Development Mode</h3>
-<p>
-    Swapping to <strong>Development</strong> environment will display more detailed information about the error that occurred.
-</p>
-<p>
-    <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
-    It can result in displaying sensitive information from exceptions to end users.
-    For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
-    and restarting the app.
-</p>
-
-@code{
-    [CascadingParameter]
-    private HttpContext? HttpContext { get; set; }
-
-    private string? RequestId { get; set; }
-    private bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
-
-    protected override void OnInitialized() =>
-        RequestId = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
-}
+    <a class="boton" href="">Volver a la portada</a>
+</div>

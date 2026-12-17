@@ -21,6 +21,7 @@ builder.Services.AddScoped<IdentityRedirectManager>();
 builder.Services.AddScoped<DestinoInicioSesion>();
 builder.Services.AddScoped<AuthenticationStateProvider, RevalidadorIdentidad>();
 
+builder.Services.AddHsts(opciones => opciones.MaxAge = TimeSpan.FromDays(365));
 builder.Services.AgregarLimitacionFrecuencia();
 builder.Services.AgregarInfraestructura(builder.Configuration);
 builder.Services.AgregarAplicacion();

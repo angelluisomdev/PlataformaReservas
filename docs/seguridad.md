@@ -34,7 +34,7 @@ Lo parcial se declara como parcial (SPEC §15.3).
 | E-3 | Escapado en correo y ficha; `MarkupString` prohibido | Plantillas de `Infraestructura/Correo/Plantillas/`, `Web/Components/Publico/FichaEstablecimiento.razor` | `PruebasRenderizadorPlantillas`, `PruebasFichaEstablecimiento` y su sabotaje |
 | E-4 | Registro de intentos fallidos con correo enmascarado e IP | `InicioSesion`, `Correo/EnmascaradoCorreo.cs` | `PruebasInicioSesion` |
 | E-5 | Limitación de frecuencia: `autenticacion` (5 `POST` en 5 min por IP a inicio de sesión, registro, alta de empresa y recuperación, con o sin barra final) y `catalogo` (60 peticiones por min por IP); `429` | `Web/LimitacionFrecuencia.cs`, `UseRateLimiter` antes de `UseAuthentication` | `PruebasLimitacionFrecuencia` y su sabotaje; `curl` contra una instancia propia (`fase-19.md` §11) |
-| E-6 | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, CSP y HSTS fuera de desarrollo | `Web/CabecerasSeguridad.cs`, `Program.cs`, `App.razor` sin `<ImportMap />` | `PruebasCabecerasSeguridad`; `curl`; navegación manual por las tres áreas con la consola abierta, sin errores (desarrollador, 2026-10-25, Control 5) |
+| E-6 | `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, CSP y HSTS fuera de desarrollo (un año, sin subdominios ni precarga) | `Web/CabecerasSeguridad.cs`, `Program.cs`, `App.razor` sin `<ImportMap />` | `PruebasCabecerasSeguridad`; `curl`; navegación manual por las tres áreas con la consola abierta, sin errores (desarrollador, 2026-10-25, Control 5) |
 
 ---
 
